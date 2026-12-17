@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101713">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Baby Tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Baby tracker</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">YOUR LITTLE ONE'S ROUTINE</div>
+        <h1>Baby tracker</h1>
+      </div>
+      <span class="status-pill" id="app-status">Ready</span>
+    </header>
+
+    <!-- ===== Breast feeding (unchanged behaviour) ===== -->
+    <section class="recommend-card" data-module="breast">
+      <div class="eyebrow">RECOMMENDED START</div>
+      <div class="recommend-line">
+        <div>
+          <div class="recommend-side" id="recommended-side">LEFT</div>
+          <div class="muted small" id="recommend-reason">Based on your last completed feed</div>
+        </div>
+        <span class="recommend-icon">↗</span>
+      </div>
+    </section>
+
+    <section class="panel session-panel" data-module="breast">
+      <div class="section-heading">
+        <h2>Current feeding</h2>
+        <span class="live-dot" id="live-dot"></span>
+      </div>
+      <div class="timer" id="session-timer">00:00:00</div>
+      <div class="muted small" id="session-caption">No feeding in progress</div>
+      <div class="breast-grid">
+        <button class="breast-button" id="left-button" type="button" aria-pressed="false">
+          <span class="breast-name">LEFT</span>
+          <span class="breast-state" id="left-state">Tap to start</span>
+          <span class="breast-time" id="left-time"></span>
+        </button>
+        <button class="breast-button" id="right-button" type="button" aria-pressed="false">
+          <span class="breast-name">RIGHT</span>
+          <span class="breast-state" id="right-state">Tap to start</span>
+          <span class="breast-time" id="right-time"></span>
+        </button>
+      </div>
+      <p class="hint" id="switch-hint">Tap a side to start. Tap the other side to switch.</p>
+      <button class="pause-button hidden" id="pause-button" type="button">Pause feeding</button>
+      <button class="complete-button" id="complete-button" type="button" disabled>Complete feeding</button>
+      <button class="quiet-button hidden" id="discard-button" type="button">Discard this unfinished feed</button>
+    </section>
+
+    <section class="stats-grid" data-module="breast">
+      <article class="stat-card">
+        <div class="eyebrow">TODAY'S FEEDS</div>
+        <div class="stat-value" id="today-count">0</div>
+        <div class="muted small">completed sessions</div>
+      </article>
+      <article class="stat-card">
+        <div class="eyebrow">TODAY'S FEEDING</div>
+        <div class="stat-value" id="today-duration">0m</div>
+        <div class="muted small">active breast time</div>
+      </article>
+    </section>
+
+    <!-- ===== Bottle feed ===== -->
+    <section class="panel" data-module="bottle">
+      <div class="section-heading">
+        <h2>Bottle feed</h2>
+        <span class="muted small" id="bottle-last"></span>
+      </div>
+      <div class="chip-row" id="bottle-chips" role="group" aria-label="Quick volumes"></div>
+      <label class="field-label" for="bottle-ml">Volume</label>
+      <div class="input-suffix">
+        <input id="bottle-ml" type="number" inputmode="numeric" min="1" max="1000" step="5" placeholder="e.g. 90">
+        <span>mL</span>
+      </div>
+      <button class="complete-button" id="bottle-log" type="button">Log bottle feed</button>
+      <p class="hint small-hint">Time is recorded when you tap Log.</p>
+    </section>
+
+    <!-- ===== Nappy ===== -->
+    <section class="panel" data-module="nappy">
+      <div class="section-heading">
+        <h2>Nappy</h2>
+        <span class="muted small" id="nappy-last"></span>
+      </div>
+      <div class="nappy-grid">
+        <button class="nappy-button" type="button" data-kind="pee"><span class="nappy-emoji" aria-hidden="true">💧</span><span>Pee</span></button>
+        <button class="nappy-button" type="button" data-kind="poo"><span class="nappy-emoji" aria-hidden="true">💩</span><span>Poo</span></button>
+        <button class="nappy-button" type="button" data-kind="mixed"><span class="nappy-emoji" aria-hidden="true">💧💩</span><span>Mixed</span></button>
+      </div>
+      <p class="hint small-hint">Tap to log. Time is recorded straight away.</p>
+    </section>
+
+    <!-- ===== Sleep ===== -->
+    <section class="panel" data-module="sleep">
+      <div class="section-heading">
+        <h2>Sleep</h2>
+        <span class="live-dot" id="sleep-dot"></span>
+      </div>
+      <div class="timer" id="sleep-timer">00:00</div>
+      <div class="muted small" id="sleep-caption">Not sleeping</div>
+      <button class="complete-button sleep-toggle" id="sleep-toggle" type="button">Start sleep</button>
+      <button class="quiet-button hidden" id="sleep-discard" type="button">Discard this sleep</button>
+    </section>
+
+    <!-- ===== Administered ===== -->
+    <section class="panel" data-module="meds">
+      <div class="section-heading">
+        <h2>Administered</h2>
+      </div>
+      <label class="field-label" for="med-select">What was given</label>
+      <select id="med-select" class="select-input"></select>
+      <input id="med-custom" class="text-input hidden" type="text" maxlength="40" placeholder="Name of medicine or supplement" autocomplete="off">
+      <div class="muted small med-last" id="med-last"></div>
+      <button class="complete-button" id="med-log" type="button">Log as given</button>
+      <p class="hint small-hint">Logging only. It does not give dose advice. Check the label, or ask your pharmacist, GP or Healthline (0800 611 116).</p>
+    </section>
+
+    <!-- ===== Combined history ===== -->
+    <section class="panel">
+      <div class="section-heading">
+        <h2>History</h2>
+        <button class="text-button" id="show-all-button" type="button">View all</button>
+      </div>
+      <div class="muted tiny" id="history-scope">Today's activity, newest first.</div>
+      <div id="history-list" class="history-list"></div>
+      <div id="history-empty" class="empty-state">Activity will appear here.</div>
+    </section>
+
+    <!-- ===== Breast totals ===== -->
+    <section class="panel totals-panel" data-module="breast">
+      <h2>Breast totals</h2>
+      <div class="total-row"><span>Left</span><strong id="left-total">0m</strong></div>
+      <div class="bar-track"><div class="bar-fill left-fill" id="left-bar"></div></div>
+      <div class="total-row"><span>Right</span><strong id="right-total">0m</strong></div>
+      <div class="bar-track"><div class="bar-fill right-fill" id="right-bar"></div></div>
+      <div class="muted tiny">Running totals for all saved completed feeds.</div>
+
+      <div class="subhead">Today</div>
+      <div class="today-trio">
+        <div><span class="eyebrow">LEFT</span><strong id="left-today">0m</strong></div>
+        <div><span class="eyebrow">RIGHT</span><strong id="right-today">0m</strong></div>
+        <div><span class="eyebrow">TOTAL</span><strong id="both-today">0m</strong></div>
+      </div>
+
+      <div class="subhead">Breast time per day</div>
+      <div id="per-day-list" class="per-day-list"></div>
+      <div class="muted tiny" id="per-day-note">Last 7 days.</div>
+    </section>
+
+    <!-- ===== Today at a glance ===== -->
+    <section class="panel" data-any="bottle nappy sleep">
+      <h2>Today so far</h2>
+      <div class="today-grid">
+        <article class="mini-card" data-module="nappy">
+          <div class="eyebrow">NAPPIES</div>
+          <div class="stat-value" id="nappy-count">0</div>
+          <div class="muted tiny" id="nappy-split">none yet</div>
+        </article>
+        <article class="mini-card" data-module="sleep">
+          <div class="eyebrow">SLEEP</div>
+          <div class="stat-value" id="sleep-total">00:00</div>
+          <div class="muted tiny" id="sleep-split">hh:mm</div>
+        </article>
+        <article class="mini-card" data-module="sleep">
+          <div class="eyebrow">AWAKE</div>
+          <div class="stat-value" id="awake-total">00:00</div>
+          <div class="muted tiny">since midnight, minus sleep</div>
+        </article>
+        <article class="mini-card" data-module="bottle">
+          <div class="eyebrow">BOTTLE</div>
+          <div class="stat-value" id="bottle-total">0 mL</div>
+          <div class="muted tiny" id="bottle-split">no feeds yet</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Administered today ===== -->
+    <section class="panel" data-module="meds">
+      <h2>Administered today</h2>
+      <div id="meds-today" class="meds-today"></div>
+      <div id="meds-empty" class="empty-state tight">Nothing logged today.</div>
+    </section>
+
+    <!-- ===== Section toggles (bottom of page) ===== -->
+    <section class="panel">
+      <h2>Sections</h2>
+      <p class="muted small">Switch off any section you don't use. It is hidden from the page and the today panels. History still shows every completed entry, and your records are kept.</p>
+      <div class="settings-grid" id="module-toggles">
+        <label class="setting-row" for="mod-breast"><span>🤱 Breast feeding</span><input class="switch" id="mod-breast" data-mod="breast" type="checkbox" role="switch"></label>
+        <label class="setting-row" for="mod-bottle"><span>🍼 Bottle feed</span><input class="switch" id="mod-bottle" data-mod="bottle" type="checkbox" role="switch"></label>
+        <label class="setting-row" for="mod-nappy"><span>🧷 Nappy</span><input class="switch" id="mod-nappy" data-mod="nappy" type="checkbox" role="switch"></label>
+        <label class="setting-row" for="mod-sleep"><span>😴 Sleep</span><input class="switch" id="mod-sleep" data-mod="sleep" type="checkbox" role="switch"></label>
+        <label class="setting-row" for="mod-meds"><span>💊 Administered</span><input class="switch" id="mod-meds" data-mod="meds" type="checkbox" role="switch"></label>
+      </div>
+    </section>
+
+    <section class="panel tools-panel">
+      <h2>Data & settings</h2>
+      <p class="muted small">Your records are saved on this device in this browser. Export backups regularly.</p>
+      <div class="tool-grid">
+        <button class="secondary-button" id="export-json" type="button">Export backup</button>
+        <button class="secondary-button" id="export-csv" type="button">Export CSV</button>
+        <label class="secondary-button import-label">Restore backup<input id="import-file" type="file" accept=".json,application/json"></label>
+      </div>
+      <div class="settings-grid">
+        <label class="setting-row" for="theme-setting"><span>Colour</span>
+          <select id="theme-setting">
+            <option value="green">Green</option>
+            <option value="blue">Baby blue</option>
+            <option value="lilac">Purple lilac</option>
+            <option value="yellow">Soft yellow</option>
+          </select>
+        </label>
+        <label class="setting-row" for="mode-setting"><span>Light or dark</span>
+          <select id="mode-setting">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
+        <label class="setting-row" for="show-timer-setting"><span>Show live timer</span>
+          <input id="show-timer-setting" type="checkbox" checked>
+        </label>
+      </div>
+      <div id="custom-meds-box" class="hidden">
+        <div class="subhead">Your added medicines</div>
+        <div id="custom-meds-list" class="chip-row"></div>
+      </div>
+      <div class="muted tiny" id="storage-note">Stored locally on this device.</div>
+    </section>
+    <footer>Made for calmer, simpler baby records.</footer>
+  </main>
+
+  <!-- Breast feed edit (unchanged) -->
+  <dialog id="edit-dialog">
+    <form method="dialog" id="edit-form">
+      <div class="dialog-head"><h2>Edit feeding</h2><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="edit-id">
+      <label>Date and start time<input id="edit-start" type="datetime-local" step="1" required></label>
+      <label>End time<input id="edit-end" type="datetime-local" step="1" required></label>
+      <div id="edit-segments"></div>
+      <p class="muted tiny">Edit individual breast intervals below. Intervals are kept in chronological order.</p>
+      <div class="dialog-actions">
+        <button class="danger-button" id="delete-feed" type="button">Delete feed</button>
+        <button class="complete-button compact" id="save-edit" type="button">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Edit for bottle / nappy / sleep / administered -->
+  <dialog id="entry-dialog">
+    <form method="dialog" id="entry-form">
+      <div class="dialog-head"><h2 id="entry-title">Edit entry</h2><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <div id="entry-fields"></div>
+      <div class="dialog-actions">
+        <button class="danger-button" id="entry-delete" type="button">Delete</button>
+        <button class="complete-button compact" id="entry-save" type="button">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
