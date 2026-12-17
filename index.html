@@ -140,6 +140,15 @@
         <h2>History</h2>
         <button class="text-button" id="show-all-button" type="button">View all</button>
       </div>
+      <label class="field-label history-filter-label" for="history-filter">Show category</label>
+      <select id="history-filter" class="select-input history-filter">
+        <option value="all">All categories</option>
+        <option value="breast">Feed - breast</option>
+        <option value="bottle">Feed - bottle</option>
+        <option value="nappy">Nappy</option>
+        <option value="sleep">Sleep</option>
+        <option value="meds">Administered</option>
+      </select>
       <div class="muted tiny" id="history-scope">Today's activity, newest first.</div>
       <div id="history-list" class="history-list"></div>
       <div id="history-empty" class="empty-state">Activity will appear here.</div>

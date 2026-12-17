@@ -26,7 +26,7 @@ const NAPPY = {
 };
 const ENTRY_TITLES = { bottle: "Edit bottle feed", nappy: "Edit nappy", sleep: "Edit sleep", meds: "Edit administered" };
 
-let db, state, showAll = false, tickCount = 0, entryCtx = null;
+let db, state, showAll = false, historyFilter = "all", tickCount = 0, entryCtx = null;
 
 /* ---------- Small helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -450,13 +450,17 @@ function historyEntries() {
   return out.sort((a, b) => b.t - a.t);
 }
 function renderHistory() {
-  const all = historyEntries(), ds = dayStart();
+  const everything = historyEntries(), ds = dayStart();
+  const all = historyFilter === "all" ? everything : everything.filter(e => e.type === historyFilter);
+  const catLabel = $("history-filter").selectedOptions[0].textContent;
   const isToday = e => e.type === "sleep" ? e.ref.end >= ds : e.t >= ds;
   const visible = showAll ? all : all.filter(isToday);
   const list = $("history-list"); list.innerHTML = "";
   $("history-empty").classList.toggle("hidden", visible.length > 0);
-  $("history-empty").textContent = all.length && !showAll ? "Nothing logged today yet. Tap “View all” to see earlier activity." : "Activity will appear here.";
-  $("history-scope").textContent = showAll ? "All activity, newest first." : "Today's activity, newest first.";
+  const what = historyFilter === "all" ? "activity" : "entries";
+  $("history-empty").textContent = all.length && !showAll ? `Nothing logged today yet${historyFilter === "all" ? "" : " for " + catLabel}. Tap “View all” to see earlier ${what}.` :
+    historyFilter === "all" ? "Activity will appear here." : `No ${catLabel} entries yet.`;
+  $("history-scope").textContent = `${showAll ? "All" : "Today's"} activity${historyFilter === "all" ? "" : " · " + catLabel}, newest first.`;
   let lastDay = null;
   for (const e of visible) {
     if (showAll) {
@@ -698,6 +702,7 @@ function wire() {
 
   // History
   $("show-all-button").addEventListener("click", () => { showAll = !showAll; renderHistory(); });
+  $("history-filter").addEventListener("change", e => { historyFilter = e.target.value; renderHistory(); });
 
   // Settings
   $("show-timer-setting").addEventListener("change", async e => { prefs().showTimer = e.target.checked; await saveState(); render(); });

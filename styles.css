@@ -190,6 +190,8 @@ h2{font-size:17px;margin:0;font-weight:700}
 .input-suffix input,.select-input,.text-input{width:100%;background:var(--input-bg);border:1px solid var(--input-line);border-radius:10px;color:var(--text);padding:13px;font-size:16px}
 .input-suffix span{font-weight:800;color:var(--muted)}
 .select-input{margin-bottom:10px}
+.history-filter-label{margin:10px 0 6px}
+.history-filter{margin-bottom:8px}
 .text-input{margin-bottom:10px}
 .med-last{min-height:18px;margin:4px 2px 12px;font-variant-numeric:tabular-nums}
 .nappy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}

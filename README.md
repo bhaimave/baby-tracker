@@ -11,7 +11,7 @@ Sections (each can be switched off at the bottom of the page; History always sho
 - Sleep: start/stop, duration in hh:mm
 - Administered: dropdown of common baby medicines and supplements, plus "Other" for anything else
 
-History shows today's activity by default (newest first), each entry labelled with its category (Feed - breast, Feed - bottle, Nappy, Sleep, Administered). "View all" shows everything grouped by day.
+History shows today's activity by default (newest first), each entry labelled with its category (Feed - breast, Feed - bottle, Nappy, Sleep, Administered). "View all" shows everything grouped by day, and a dropdown filters History to one category.
 Colours: green, baby blue, purple lilac, soft yellow, each in light or dark.
 
 ## Put it on GitHub Pages
