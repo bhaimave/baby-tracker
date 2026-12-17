@@ -135,7 +135,7 @@ h2{font-size:17px;margin:0;font-weight:700}
 .quiet-button,.text-button{background:none;border:0;color:var(--muted);padding:12px;font-size:12px}
 .text-button{color:var(--accent-text);font-weight:700;padding:6px 2px}
 .quiet-button{display:block;width:100%}.hidden{display:none!important}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .stat-card{margin:0;padding:14px}
 .stat-value{font-size:27px;font-weight:800;margin:7px 0 1px;font-variant-numeric:tabular-nums}
 

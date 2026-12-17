@@ -5,6 +5,7 @@ A simple, private baby tracker that runs in the browser and installs to the iPho
 Sections (each can be switched off at the bottom of the page; History always shows every category):
 
 - Breast feeding: left/right timer, pause, recommended start side, edit history
+- Time since last feed (breast and bottle together) and a combined "Today's feeds" count
 - Bottle feed: volume in mL, time recorded automatically
 - Nappy: pee / poo / mixed, time recorded automatically
 - Sleep: start/stop, duration in hh:mm

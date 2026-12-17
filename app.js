@@ -44,10 +44,11 @@ const fmtDuration = ms => {
   if (mins < 60) return `${mins}m`;
   return `${Math.floor(mins / 60)}h ${mins % 60}m`;
 };
-// Live breast timer shows elapsed time as total minutes and seconds (MM:SS).
+// Live timers show mm:ss (total minutes and seconds), switching to hh:mm:ss once past an hour.
 const fmtClockDuration = ms => {
   const total = Math.max(0, Math.floor(ms / 1000));
-  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  if (total >= 3600) return `${pad(Math.floor(total / 3600))}:${pad(Math.floor(total % 3600 / 60))}:${pad(total % 60)}`;
+  return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
 };
 // hh:mm durations (sleep, awake, time since)
 const fmtHM = ms => { const m = Math.max(0, Math.round(ms / 60000)); return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
@@ -333,7 +334,10 @@ function renderStats() {
   const t = now(), ds = dayStart(t);
   // Breast stats (same rules as the original app)
   const todays = state.feeds.filter(f => f.completed && f.start >= ds);
-  $("today-count").textContent = todays.length;
+  const bottlesToday = state.bottles.filter(b => b.at >= ds);
+  // Counts everything logged today, even if a section has since been switched off.
+  $("today-count").textContent = todays.length + bottlesToday.length;
+  renderSinceFeed();
   $("today-duration").textContent = fmtDuration(todays.reduce((n, f) => n + feedDuration(f), 0));
   let left = 0, right = 0, lt = 0, rt = 0;
   for (const f of state.feeds) for (const s of f.segments || []) {
@@ -376,6 +380,24 @@ function renderStats() {
   const sel = $("med-select").value;
   const lastM = sel && sel !== "__other" ? latest(state.meds.filter(m => m.name === sel)) : null;
   $("med-last").textContent = !sel || sel === "__other" ? "" : lastM ? `Last given ${lastLabel(lastM.at)}` : "Not logged yet.";
+}
+function lastFeed() {
+  // Looks at all breast and bottle feeds, even if a section has been switched off.
+  const c = [];
+  if (state.active) c.push({ t: state.active.start, kind: "breast", live: true });
+  const f = latest(state.feeds.filter(x => x.completed), "start");
+  if (f) c.push({ t: f.start, kind: "breast" });
+  const b = latest(state.bottles);
+  if (b) c.push({ t: b.at, kind: "bottle", ml: b.ml });
+  return c.sort((a, b) => b.t - a.t)[0] || null;
+}
+function renderSinceFeed() {
+  const f = lastFeed();
+  $("since-timer").textContent = f ? fmtClockDuration(now() - f.t) : "--:--";
+  const when = f ? `${dayStart(f.t) === dayStart() ? "" : fmtDM(f.t) + " "}${fmtClock(f.t)}` : "";
+  $("since-caption").textContent = !f ? "No feeds logged yet" :
+    f.kind === "bottle" ? `Bottle · ${f.ml} mL · logged ${when}` :
+    `Breast · started ${when}${f.live ? " · in progress" : ""}`;
 }
 function renderPerDay() {
   const box = $("per-day-list"); box.innerHTML = "";
@@ -706,6 +728,7 @@ async function init() {
     if (res.migrated) { await saveState(); toast("Brought across your existing feeding records"); }
     setInterval(() => {
       tickCount++;
+      renderSinceFeed();
       if (state.active || state.sleepActive) { renderSession(); renderSleep(); renderStats(); }
       else if (tickCount % 15 === 0) renderStats();
     }, 1000);

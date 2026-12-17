@@ -60,13 +60,19 @@
       <button class="quiet-button hidden" id="discard-button" type="button">Discard this unfinished feed</button>
     </section>
 
-    <section class="stats-grid" data-module="breast">
+    <section class="panel since-card" data-any="breast bottle">
+      <div class="eyebrow">TIME SINCE LAST FEED</div>
+      <div class="timer" id="since-timer">--:--</div>
+      <div class="muted small" id="since-caption">No feeds logged yet</div>
+    </section>
+
+    <section class="stats-grid" data-any="breast bottle">
       <article class="stat-card">
         <div class="eyebrow">TODAY'S FEEDS</div>
         <div class="stat-value" id="today-count">0</div>
-        <div class="muted small">completed sessions</div>
+        <div class="muted small" id="today-count-note">breast + bottle</div>
       </article>
-      <article class="stat-card">
+      <article class="stat-card" data-module="breast">
         <div class="eyebrow">TODAY'S FEEDING</div>
         <div class="stat-value" id="today-duration">0m</div>
         <div class="muted small">active breast time</div>
