@@ -337,6 +337,7 @@ function renderStats() {
   const bottlesToday = state.bottles.filter(b => b.at >= ds);
   // Counts everything logged today, even if a section has since been switched off.
   $("today-count").textContent = todays.length + bottlesToday.length;
+  $("today-count-note").textContent = todays.length && bottlesToday.length ? "breast + bottle" : todays.length ? "breast" : bottlesToday.length ? "bottle" : "no feeds yet";
   renderSinceFeed();
   $("today-duration").textContent = fmtDuration(todays.reduce((n, f) => n + feedDuration(f), 0));
   let left = 0, right = 0, lt = 0, rt = 0;
