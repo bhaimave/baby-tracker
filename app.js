@@ -319,6 +319,11 @@ function renderSleep() {
   btn.textContent = a ? "Wake up (stop sleep)" : "Start sleep";
   btn.classList.toggle("running", !!a);
   $("sleep-discard").classList.toggle("hidden", !a);
+  renderSinceSleep();
+}
+function renderSinceSleep() {
+  const last = latest(state.sleeps, "end");
+  $("awake-since").textContent = state.sleepActive ? "Asleep now" : last ? fmtClockDuration(now() - last.end) : "--:--";
 }
 function renderInputs() {
   const ml = Number($("bottle-ml").value);
@@ -734,7 +739,7 @@ async function init() {
     if (res.migrated) { await saveState(); toast("Brought across your existing feeding records"); }
     setInterval(() => {
       tickCount++;
-      renderSinceFeed();
+      renderSinceFeed(); renderSinceSleep();
       if (state.active || state.sleepActive) { renderSession(); renderSleep(); renderStats(); }
       else if (tickCount % 15 === 0) renderStats();
     }, 1000);

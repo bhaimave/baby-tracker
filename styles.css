@@ -197,7 +197,9 @@ h2{font-size:17px;margin:0;font-weight:700}
 .nappy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .nappy-button{min-height:96px;border:1px solid var(--ctl-line);background:var(--panel2);border-radius:14px;color:var(--text);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-weight:850;font-size:15px}
 .nappy-emoji{font-size:24px;line-height:1}
-.sleep-toggle{margin-top:16px}
+.awake-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding:11px 12px;background:var(--item);border:1px solid var(--item-line);border-radius:12px}
+.awake-line strong{font-size:18px;font-variant-numeric:tabular-nums}
+.sleep-toggle{margin-top:14px}
 .sleep-toggle.running{background:var(--panel2);color:var(--text);border:1px solid var(--accent-line)}
 
 .tools-panel p{line-height:1.45}

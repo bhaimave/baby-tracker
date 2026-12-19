@@ -8,7 +8,7 @@ Sections (each can be switched off at the bottom of the page; History always sho
 - Time since last feed (breast and bottle together) and a combined "Today's feeds" count
 - Bottle feed: volume in mL, time recorded automatically
 - Nappy: pee / poo / mixed, time recorded automatically
-- Sleep: start/stop, duration in hh:mm
+- Sleep: start/stop, duration in hh:mm, and a live "time awake since last sleep"
 - Administered: dropdown of common baby medicines and supplements, plus "Other" for anything else
 
 History shows today's activity by default (newest first), each entry labelled with its category (Feed - breast, Feed - bottle, Nappy, Sleep, Administered). "View all" shows everything grouped by day, and a dropdown filters History to one category.
