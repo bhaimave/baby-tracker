@@ -35,6 +35,12 @@
       </div>
     </section>
 
+    <section class="panel since-card" data-any="breast bottle">
+      <div class="eyebrow">TIME SINCE LAST FEED</div>
+      <div class="timer" id="since-timer">--:--</div>
+      <div class="muted small" id="since-caption">No feeds logged yet</div>
+    </section>
+
     <section class="panel session-panel" data-module="breast">
       <div class="section-heading">
         <h2>Current feeding</h2>
@@ -60,23 +66,20 @@
       <button class="quiet-button hidden" id="discard-button" type="button">Discard this unfinished feed</button>
     </section>
 
-    <section class="panel since-card" data-any="breast bottle">
-      <div class="eyebrow">TIME SINCE LAST FEED</div>
-      <div class="timer" id="since-timer">--:--</div>
-      <div class="muted small" id="since-caption">No feeds logged yet</div>
-    </section>
-
-    <section class="stats-grid" data-any="breast bottle">
-      <article class="stat-card">
-        <div class="eyebrow">TODAY'S FEEDS</div>
-        <div class="stat-value" id="today-count">0</div>
-        <div class="muted small" id="today-count-note">no feeds yet</div>
-      </article>
-      <article class="stat-card" data-module="breast">
-        <div class="eyebrow">TODAY'S FEEDING</div>
-        <div class="stat-value" id="today-duration">0m</div>
-        <div class="muted small">active breast time</div>
-      </article>
+    <!-- ===== Sleep ===== -->
+    <section class="panel" data-module="sleep">
+      <div class="section-heading">
+        <h2>Sleep</h2>
+        <span class="live-dot" id="sleep-dot"></span>
+      </div>
+      <div class="timer" id="sleep-timer">00:00</div>
+      <div class="muted small" id="sleep-caption">Not sleeping</div>
+      <div class="awake-line">
+        <span class="eyebrow">TIME AWAKE SINCE LAST SLEEP</span>
+        <strong id="awake-since">--:--</strong>
+      </div>
+      <button class="complete-button sleep-toggle" id="sleep-toggle" type="button">Start sleep</button>
+      <button class="quiet-button hidden" id="sleep-discard" type="button">Discard this sleep</button>
     </section>
 
     <!-- ===== Bottle feed ===== -->
@@ -107,22 +110,6 @@
         <button class="nappy-button" type="button" data-kind="mixed"><span class="nappy-emoji" aria-hidden="true">💧💩</span><span>Mixed</span></button>
       </div>
       <p class="hint small-hint">Tap to log. Time is recorded straight away.</p>
-    </section>
-
-    <!-- ===== Sleep ===== -->
-    <section class="panel" data-module="sleep">
-      <div class="section-heading">
-        <h2>Sleep</h2>
-        <span class="live-dot" id="sleep-dot"></span>
-      </div>
-      <div class="timer" id="sleep-timer">00:00</div>
-      <div class="muted small" id="sleep-caption">Not sleeping</div>
-      <div class="awake-line">
-        <span class="eyebrow">TIME AWAKE SINCE LAST SLEEP</span>
-        <strong id="awake-since">--:--</strong>
-      </div>
-      <button class="complete-button sleep-toggle" id="sleep-toggle" type="button">Start sleep</button>
-      <button class="quiet-button hidden" id="sleep-discard" type="button">Discard this sleep</button>
     </section>
 
     <!-- ===== Administered ===== -->
@@ -180,9 +167,19 @@
     </section>
 
     <!-- ===== Today at a glance ===== -->
-    <section class="panel" data-any="bottle nappy sleep">
+    <section class="panel" data-any="breast bottle nappy sleep">
       <h2>Today so far</h2>
       <div class="today-grid">
+        <article class="mini-card" data-any="breast bottle">
+          <div class="eyebrow">TODAY'S FEEDS</div>
+          <div class="stat-value" id="today-count">0</div>
+          <div class="muted tiny" id="today-count-note">no feeds yet</div>
+        </article>
+        <article class="mini-card" data-module="breast">
+          <div class="eyebrow">TODAY'S FEEDING</div>
+          <div class="stat-value" id="today-duration">0m</div>
+          <div class="muted tiny">active breast time</div>
+        </article>
         <article class="mini-card" data-module="nappy">
           <div class="eyebrow">NAPPIES</div>
           <div class="stat-value" id="nappy-count">0</div>
