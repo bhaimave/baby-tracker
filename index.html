@@ -125,47 +125,6 @@
       <p class="hint small-hint">Logging only. It does not give dose advice. Check the label, or ask your pharmacist, GP or Healthline (0800 611 116).</p>
     </section>
 
-    <!-- ===== Combined history ===== -->
-    <section class="panel">
-      <div class="section-heading">
-        <h2>History</h2>
-        <button class="text-button" id="show-all-button" type="button">View all</button>
-      </div>
-      <label class="field-label history-filter-label" for="history-filter">Show category</label>
-      <select id="history-filter" class="select-input history-filter">
-        <option value="all">All categories</option>
-        <option value="breast">Feed - breast</option>
-        <option value="bottle">Feed - bottle</option>
-        <option value="nappy">Nappy</option>
-        <option value="sleep">Sleep</option>
-        <option value="meds">Administered</option>
-      </select>
-      <div class="muted tiny" id="history-scope">Today's activity, newest first.</div>
-      <div id="history-list" class="history-list"></div>
-      <div id="history-empty" class="empty-state">Activity will appear here.</div>
-    </section>
-
-    <!-- ===== Breast totals ===== -->
-    <section class="panel totals-panel" data-module="breast">
-      <h2>Breast totals</h2>
-      <div class="total-row"><span>Left</span><strong id="left-total">0m</strong></div>
-      <div class="bar-track"><div class="bar-fill left-fill" id="left-bar"></div></div>
-      <div class="total-row"><span>Right</span><strong id="right-total">0m</strong></div>
-      <div class="bar-track"><div class="bar-fill right-fill" id="right-bar"></div></div>
-      <div class="muted tiny">Running totals for all saved completed feeds.</div>
-
-      <div class="subhead">Today</div>
-      <div class="today-trio">
-        <div><span class="eyebrow">LEFT</span><strong id="left-today">0m</strong></div>
-        <div><span class="eyebrow">RIGHT</span><strong id="right-today">0m</strong></div>
-        <div><span class="eyebrow">TOTAL</span><strong id="both-today">0m</strong></div>
-      </div>
-
-      <div class="subhead">Breast time per day</div>
-      <div id="per-day-list" class="per-day-list"></div>
-      <div class="muted tiny" id="per-day-note">Last 7 days.</div>
-    </section>
-
     <!-- ===== Today at a glance ===== -->
     <section class="panel" data-any="breast bottle nappy sleep">
       <h2>Today so far</h2>
@@ -208,6 +167,47 @@
       <h2>Administered today</h2>
       <div id="meds-today" class="meds-today"></div>
       <div id="meds-empty" class="empty-state tight">Nothing logged today.</div>
+    </section>
+
+    <!-- ===== Combined history ===== -->
+    <section class="panel">
+      <div class="section-heading">
+        <h2>History</h2>
+        <button class="text-button" id="show-all-button" type="button">View all</button>
+      </div>
+      <label class="field-label history-filter-label" for="history-filter">Show category</label>
+      <select id="history-filter" class="select-input history-filter">
+        <option value="all">All categories</option>
+        <option value="breast">Feed - breast</option>
+        <option value="bottle">Feed - bottle</option>
+        <option value="nappy">Nappy</option>
+        <option value="sleep">Sleep</option>
+        <option value="meds">Administered</option>
+      </select>
+      <div class="muted tiny" id="history-scope">Today's activity, newest first.</div>
+      <div id="history-list" class="history-list"></div>
+      <div id="history-empty" class="empty-state">Activity will appear here.</div>
+    </section>
+
+    <!-- ===== Breast totals ===== -->
+    <section class="panel totals-panel" data-module="breast">
+      <h2>Breast totals</h2>
+      <div class="total-row"><span>Left</span><strong id="left-total">0m</strong></div>
+      <div class="bar-track"><div class="bar-fill left-fill" id="left-bar"></div></div>
+      <div class="total-row"><span>Right</span><strong id="right-total">0m</strong></div>
+      <div class="bar-track"><div class="bar-fill right-fill" id="right-bar"></div></div>
+      <div class="muted tiny">Running totals for all saved completed feeds.</div>
+
+      <div class="subhead">Today</div>
+      <div class="today-trio">
+        <div><span class="eyebrow">LEFT</span><strong id="left-today">0m</strong></div>
+        <div><span class="eyebrow">RIGHT</span><strong id="right-today">0m</strong></div>
+        <div><span class="eyebrow">TOTAL</span><strong id="both-today">0m</strong></div>
+      </div>
+
+      <div class="subhead">Breast time per day</div>
+      <div id="per-day-list" class="per-day-list"></div>
+      <div class="muted tiny" id="per-day-note">Last 7 days.</div>
     </section>
 
     <!-- ===== Section toggles (bottom of page) ===== -->
